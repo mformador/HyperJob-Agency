@@ -1,0 +1,14 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resumes</title>
+</head>
+<body>
+    <h2>Resumes</h2>
+
+    {% for item in data %}
+        <div>{{ item.author.username }}: {{ item.description }}</div>
+    {% endfor %}
+</body>
+</html>

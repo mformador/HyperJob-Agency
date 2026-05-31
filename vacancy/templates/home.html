@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+    {% if user.is_authenticated %}
+        {% if user.is_staff %}
+            <h2>Create vacancy</h2>
+            <form method="post" action="/vacancy/new">
+                {% csrf_token %}
+                <label for="description">Description:</label>
+                <input id="description" type="text" name="description">
+                <button type="submit">Create</button>
+            </form>
+        {% else %}
+            <h2>Create resume</h2>
+            <form method="post" action="/resume/new">
+                {% csrf_token %}
+                <label for="description">Description:</label>
+                <input id="description" type="text" name="description">
+                <button type="submit">Create</button>
+            </form>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
